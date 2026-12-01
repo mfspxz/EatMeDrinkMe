@@ -1,5 +1,11 @@
 # Baseline Blueprint: REAP + PEER + Custom AVX-512 Inference on Lenovo ThinkPad E14 Gen 2 (`i3-1115G4` / 32GB DDR4-3200)
 
+> **Status: historical design proposal.** Hardware facts, model names, memory
+> estimates, throughput figures, kernel tuning, and AVX-512 assumptions in this
+> document are not all verified. For the current model-selection decision, use
+> [RFC-0001](rfc/RFC-0001-moe-local-inference.md) and the
+> [baseline hardware gate](hardware/baseline-gate.md).
+
 ## 1. Hardware Roofline & System Tuning Baseline
 
 * **Target Platform:** Lenovo ThinkPad E14 Gen 2 (Intel)

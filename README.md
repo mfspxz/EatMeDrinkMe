@@ -17,6 +17,7 @@ inputs, outputs, and rollback steps.
 - [Baseline hardware gate](docs/hardware/baseline-gate.md)
 - [REAP and PEER architecture](docs/architecture/reap-peer.md)
 - [Benchmark protocol](docs/experiments/benchmark-protocol.md)
+- [RFC-0001: 16 GiB and 32 GiB MoE targets](docs/rfc/RFC-0001-moe-local-inference.md)
 - [Agent instructions](AGENTS.md)
 
 ## Hardware profile
