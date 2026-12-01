@@ -1,8 +1,8 @@
 # Historical baseline audit: REAP + PEER + CPU tuning
 
-**Status:** historical/hypothesis document. This file intentionally preserves
-the prior research direction but does not preserve unsupported instructions as
-approved guidance.
+**Status:** historical/hypothesis document. It is an owner-directed tuning
+source, not an instruction that the owner must avoid or reject. Unsupported
+numbers remain hypotheses until measured.
 
 ## Audit result
 
@@ -25,8 +25,8 @@ before model loading.
 2. Prune small candidate sets in 10%, 20%, and 30% offline trials.
 3. Compare exact model outputs, quality, memory, and throughput against
    unchanged references.
-4. Measure product-key or singleton retrieval only after pruning correctness
-   passes.
+4. Measure product-key or singleton retrieval as a separate PEER trial with an
+   explicit baseline, so pruning correctness is recorded rather than assumed.
 5. Test CPU feature variants only through portable runtime builds.
 
 ## Sensitive-operation risk flags
@@ -45,7 +45,7 @@ failure mode, and check that proves restoration:
 - assume an AVX-512 kernel is faster;
 - claim NVMe/PCIe transfer gains from static hardware assumptions.
 
-## Safe alternatives
+## Reversible baseline alternatives
 
 - baseline stock kernel, scheduler, swap, mitigations, firmware, and power;
 - nice or thread-count changes rather than real-time scheduling;

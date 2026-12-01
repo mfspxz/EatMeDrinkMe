@@ -26,7 +26,7 @@ inputs, outputs, and rollback steps.
 | --- | --- | --- |
 | Laptop | Lenovo 20TA004NUS | Target hardware profile |
 | CPU | Intel Core i3-1115G4 reported by the baseline | 2 cores / 4 threads; verify actual Linux view |
-| RAM | 8 GB visible in the current Windows environment | Do not load large target models |
+| RAM | 8 GB visible in the current Windows environment | Starting evidence only; verify usable Linux RAM before every model load |
 | Graphics | Intel UHD Graphics; ~2 GB adapter memory reported | CPU-first baseline |
 | Linux | WSL is not currently installed | Native Linux or WSL setup is a separate phase |
 | Storage | Multiple-NVMe assumptions remain unverified | Add SMART and PCIe measurements |
@@ -50,13 +50,12 @@ EatMeDrinkMe/
 └── scripts/                non-destructive setup and verification commands
 ```
 
-## Safety rules
+## Experiment and ownership rules
 
-- Do not change firmware, power limits, kernel parameters, or thermal settings
-  until the relevant checklist step is complete and a rollback is written.
-- Do not replace or format disks without explicit confirmation and a backup.
-- Do not disable swap or swap off on a 32 GB target system without
-  documenting why and measuring memory pressure.
+- Sensitive hardware operations are owner-directed. Record impact, rollback,
+  recovery media, exact command, and restoration result before execution.
+- Keep stock baselines for comparison, but do not treat them as an instruction
+  to stop owner-directed tuning or research.
 - Do not treat a theoretical throughput estimate as a benchmark result.
 - Keep model and calibration data out of Git unless distribution is licensed.
 - Private means access-controlled; it does not make model weights, credentials,

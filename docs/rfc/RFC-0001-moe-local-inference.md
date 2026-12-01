@@ -19,8 +19,9 @@
 - **Unproven:** Ling 300+ t/s is on H20 upstream hardware, not this laptop.
 - **Unproven:** MTP/REAP/PEER speedups, custom kernels, 32 GB throughput, and
   50-100 t/s values.
-- **Rejected:** MSR/power-limit, mitigation-off, swap-off, 1G-hugepage,
-  isolcpus, and overclock/kernel boot advice.
+- **Sensitive but owner-controlled:** MSR/power limits, mitigation changes,
+  swap changes, 1G hugepages, isolcpus, kernel boot parameters, and
+  overclocking require exact approval, backup, rollback, and restoration checks.
 - Moonlight-16B-A3B-Instruct is required as a candidate in all 8/16/32 GiB
   cookbooks. It has not been proven to be the fastest or best.
 
@@ -226,10 +227,11 @@ Test the following variants in a fixed benchmark:
 Reject any variant that is faster only because it omits tool-call formatting or
 reduces answer quality.
 
-### 6.3 Rejected or deferred candidates
+### 6.3 Candidate deferrals
 
-**Qwen3-30B-A3B:** do not make this the first 8 GiB download. Even aggressive
-compression can fit only with no useful context and no measurement headroom.
+**Qwen3-30B-A3B:** it is not the first 8 GiB practical-fit trial. A direct
+trial is allowed if the exact Linux memory gate and GGUF manifest demonstrate
+fit; record full context and headroom.
 
 **GPT-OSS-20B:** native MXFP4 is the important advantage, and the model card
 states 16 GiB memory rather than 8 GiB. It is too close to the 8 GiB hard limit
@@ -360,7 +362,8 @@ The fastest valid result wins. It must maintain tool-call validity and quality.
 
 ### 8.1 Stock baseline
 
-Do not tune Pop!_OS until a stock benchmark is complete.
+Measure a stock baseline for controlled comparison. This is not a ban on
+owner-directed tuning; log sensitive trials as separate experiments.
 
 Start with:
 
@@ -386,7 +389,7 @@ Allowed after stock baseline:
 - set runtime threads to 2, 4, or 4 plus SMT-off variants;
 - test batch size and BLAS thread count.
 
-Do not default to:
+Stock defaults to avoid hidden changes:
 
 - disabling CPU mitigations;
 - disabling swap;
@@ -547,10 +550,13 @@ until the target machine reproduces them.
 4. Benchmark Ling-mini-2.0, Moonlight-16B-A3B-Instruct, and
    DeepSeek-V2-Lite-Chat at 8 GiB.
 5. Benchmark Ling-mini-2.0 and Qwen3-30B-A3B at 16 GiB.
-6. Upgrade RAM only after 8 and 16 GiB results are reproducible.
+6. Evaluate RAM changes in the owner-selected build sequence; record exact
+   hardware and Linux memory evidence for every transition.
 7. Benchmark Qwen3-Next-80B-A3B-Instruct and Ling-mini-2.0 at 32 GiB.
-8. Implement REAP trials only after reference models are complete.
-9. Implement PEER only after REAP passes.
+8. Implement REAP trials with a complete unchanged reference and recorded
+   calibration.
+9. Implement PEER as a separate experiment; do not make REAP pass/fail a
+   prerequisite for research ownership.
 10. Implement CPU-kernel variants only behind feature and benchmark gates.
 
 ## 15. Decision

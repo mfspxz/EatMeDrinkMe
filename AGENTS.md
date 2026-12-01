@@ -23,19 +23,20 @@ Never mix measured facts with estimates. Clearly label each source.
 
 ## Non-negotiable safety
 
-- Firmware updates, disk operations, MSR writes, kernel boot parameters,
-  CPU frequency changes, mitigation changes, swap changes, and package removal
-  require explicit approval of the exact operation; the user is the final judge.
-- Do not describe these operations as universally prohibited. Flag each as a
-  risk with impact, reversibility, rollback, failure mode, and required backups.
-- A stock baseline and reversible instructions remain defaults; sensitive
-  operations are separate, documented decisions, never hidden defaults.
-
+- Sensitive operations belong to the owner: firmware updates, disk/partition
+  operations, MSR writes, boot parameters, CPU frequency/power changes,
+  mitigation changes, swap changes, and package removal require explicit
+  approval of the exact command and target. Never infer approval from general
+  permission or execute a sensitive operation as a hidden default.
+- For every sensitive operation, document impact, risk, reversibility, exact
+  rollback, required recovery/backup, and pass/fail restoration checks.
+- Prefer stock baselines for comparison, but do not turn a stock baseline into
+  a ban on owner-directed experimentation.
 - Preserve rollback commands and expected checks in the documentation.
 - Use no destructive script defaults. Installation scripts require confirmation
   before changes.
-- Do not fetch or distribute uncensored, proprietary, or licensed model weights
-  unless the user explicitly directs that source and it is permitted.
+- Fetching uncensored or proprietary weights is allowed only when the user
+  explicitly directs the source and its license/terms permit that use.
 - Never print credentials or commit `.env`, API keys, WSL credentials, SSH
   private keys, or Hugging Face tokens.
 

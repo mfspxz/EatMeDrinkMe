@@ -26,6 +26,7 @@
 | [16 GiB cookbook](cookbooks/16-gib-pop-os.md) | 16 GiB Pop!_OS exact fit and benchmark plan |
 | [32 GiB cookbook](cookbooks/32-gib-pop-os.md) | 32 GiB Pop!_OS exact fit and benchmark plan |
 | [REAP/PEER evidence](research/reap-peer-evidence.md) | Primary REAP/PEER papers, gaps, and DemoLab provenance |
+| [Full work review](research/full-work-review.md) | Completed commits, owner-control correction, and remaining gaps |
 
 ## Experiment folders
 
@@ -36,13 +37,14 @@
 | `docs/experiments/results/` | Timestamped benchmark evidence |
 | `tools/eat-me-cli/` | Hardware inventory and benchmark tooling |
 
-## Implementation sequence
+## Owner-selected implementation sequence
 
 1. Verify actual hardware.
-2. Install one Linux environment.
-3. Boot Linux and record kernel, CPU, memory, storage, and drivers.
-4. Install one smallest supported runtime.
-5. Benchmark a small quantized model.
-6. Increase model complexity only after repeatable memory and throughput data.
-7. Implement REAP pruning.
-8. Implement PEER retrieval only after pruning is correct and reproducible.
+2. Install or select a Linux environment.
+3. Boot Linux and record kernel, CPU, memory, storage, firmware, and drivers.
+4. Install the runtime(s) selected for the experiment.
+5. Benchmark the selected quantized model and preserve stock and tuned evidence.
+6. Increase context, quantization, hardware, or model complexity at the
+   owner's selected pace and according to measured manifest/RAM gates.
+7. Implement REAP pruning trials with calibration and quality provenance.
+8. Implement PEER retrieval trials separately from REAP and record every gap.

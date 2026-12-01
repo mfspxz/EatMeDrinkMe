@@ -60,7 +60,9 @@ sudo dmidecode --type memory
 grep -E 'avx|avx2|sse4|fma' /proc/cpuinfo | head -n 3
 ```
 
-No firmware, disk, kernel, MSR, mitigation, swap, or power changes.
+No firmware, disk, kernel, MSR, mitigation, swap, or power changes are
+included in the stock baseline. Add them only as separately approved
+owner-directed experiments with exact commands and rollback checks.
 
 ## Benchmarks
 

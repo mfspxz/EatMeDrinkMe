@@ -93,21 +93,23 @@ df -h
 
 ## Phase 5: reversible tuning
 
-Only after baseline measurements:
+After stock baseline measurements (for comparison and rollback):
 
 - [ ] Create a separate boot entry or WSL profile.
 - [ ] Record the exact kernel command line before each change.
 - [ ] Change one group of settings at a time.
 - [ ] Keep a rollback command or recovery entry.
 - [ ] Test reboot recovery after each boot change.
-- [ ] Stop tuning if boot, storage, cooling, or stability regresses.
+- [ ] Record any boot, storage, cooling, or stability regression and the exact
+  rollback/recovery action. Continue only when the owner decides from evidence.
 
 ## Phase 6: minimum model runtime gate
 
 - [ ] Verify the actual Linux memory limit.
 - [ ] Install one CPU-only quantized runtime.
-- [ ] Download one tiny model permitted for this experiment.
+- [ ] Download a tiny model selected for this experiment.
 - [ ] Verify SHA-256 or provider digest.
 - [ ] Run a smoke prompt.
 - [ ] Record tokens per second and peak memory.
-- [ ] Escalate to larger models only after the gate passes.
+- [ ] Select the next model/context/quantization directly from the measured
+  evidence and owner-directed build plan.

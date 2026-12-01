@@ -5,13 +5,11 @@ No large-MoE implementation is approved until this gate is complete.
 ## Current gate
 
 The current observed environment exposes approximately 8 GB RAM and has no
-installed WSL distribution. The following classes are prohibited until memory
-and runtime limits are measured inside Linux:
-
-- loading unreviewed 16B-plus model weights;
-- PRUNING and rebuilding candidates from 35B-plus source weights;
-- calibration datasets that exceed available memory;
-- claims of 32 GB/DDR4-3200/AVX-512 performance.
+installed WSL distribution. These facts do not forbid owner-directed
+experiments; they identify starting evidence and the measurements required to
+interpret results. Do not load a model whose manifest's minimum RAM gate is
+known to be unmet, and do not treat a Windows-only reading as a Linux memory
+measurement.
 
 ## Adversarial audit
 
@@ -55,6 +53,10 @@ and runtime limits are measured inside Linux:
 1. Sub-1B CPU smoke test.
 2. 1-3B CPU smoke test only if memory gate passes.
 3. Calibrate a measurement harness with no model loading.
-4. Benchmark a permitted ultra-sparse 16B/1.4-3B-active model at 512-2K context.
-5. Only upgrade to 16 GB after repeated 8 GB benchmarks are stable.
-6. Consider 35B+ only on a verified 32 GB or larger host with model-fit evidence.
+4. Benchmark an ultra-sparse 16B/1.4-3B-active model at 512-2K context when fit
+   is within the manifest and measured Linux memory gate.
+5. Proceed to 16 GiB and 32 GiB experiments according to the owner-selected
+   hardware/build path; record every hardware and software configuration.
+6. For 35B+ candidates, test only when exact Linux RAM, model file, runtime,
+   and context fit are measured; no upgrade order or economic judgment is
+   imposed by the research framework.

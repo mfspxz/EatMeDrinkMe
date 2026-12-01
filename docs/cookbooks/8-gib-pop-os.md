@@ -83,7 +83,9 @@ git -C third_party/llama.cpp rev-parse HEAD 2>/dev/null || true
 ```
 
 Do not alter disks, firmware, Secure Boot policy, swap, kernel parameters,
-mitigations, CPU power, or MSRs during baseline setup.
+mitigations, CPU power, or MSRs during the stock comparison unless the owner
+has approved the exact operation. Sensitive operations belong in a separate,
+explicit experiment entry with the exact command and rollback.
 
 ## Measurement commands
 
@@ -119,10 +121,12 @@ Stop and downgrade context/quant or abandon the candidate if:
 
 1. Stock reboot baseline.
 2. Try 2 threads, 512 context.
-3. Add 1,024 context only after RSS and tail latency are stable.
-4. Add 2,048 context only after 512 passes.
-5. Never add MTP/speculative decode until native support is proven.
-6. Test 4 threads only after the 2-thread baseline; do not tune power/frequency.
+3. Add 1,024 context when RSS/tail measurements justify the trial.
+4. Add 2,048 context as a separate measured trial.
+5. Test MTP/speculative decode only after native support is proven; any
+   unsupported attempt is recorded as a negative compatibility result.
+6. Test 4 threads and the owner-selected tuning variants after the 2-thread
+   stock baseline; record every power/frequency/firmware change explicitly.
 
 ## Undo/rollback
 

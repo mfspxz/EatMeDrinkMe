@@ -43,7 +43,8 @@ Do not claim REAP removal preserves behavior until quality tests pass.
 
 ### 4. PEER product-key index
 
-Build a separate product-key index only after PRUNING produces a valid model:
+Build a separate product-key index as an independent PEER trial; use an
+unchanged model or validated pruned model as the explicit reference:
 
 1. unroll retained singleton neurons;
 2. create product-key sub-codebooks;
