@@ -1,11 +1,11 @@
-# RFC-0001: Local Qwen and Ling MoE Configurations
+# RFC-0001: Local MoE Inference Configurations
 
 - Status: Proposed
 - Date: 2026-12-01
 - Owner: EatMeDrinkMe
 - Target: Lenovo ThinkPad E14 Gen 2
 - Target OS: Pop!_OS Linux
-- Decision required: 16 GiB and 32 GiB configurations
+- Decision required: 8 GiB, 16 GiB, and 32 GiB configurations
 - Supersedes: speculative values in `docs/qwen-next-reap-peer-baseline.md`
 
 ## 1. Summary
@@ -15,6 +15,8 @@ scenario:
 
 | RAM | Objective | Candidate | Runtime approach |
 | --- | --- | --- | --- |
+| 8 GiB | Highest demonstrated intelligence | Ling-mini-2.0 | IQ2/IQ3-class GGUF or native-compatible format; 2K context |
+| 8 GiB | Highest predicted speed | Ling-mini-2.0 | Native-compatible ultra-sparse MoE runtime with MTP tested |
 | 16 GiB | Highest demonstrated intelligence | Qwen3-30B-A3B | IQ3-class quantized llama.cpp, 128 KiB to 4 GiB context based on memory testing |
 | 16 GiB | Highest predicted speed | Ling-mini-2.0 | Native llama.cpp GGUF/MoE support if/when available; otherwise a baseline runtime patch |
 | 32 GiB | Highest demonstrated intelligence | Qwen3-Next-80B-A3B-Instruct | Native hybrid-attention runtime with 3-bit-class weights and conservative context |
@@ -89,13 +91,16 @@ W + A + K + R + H \le 0.85M
 \]
 
 where \(M\) is Linux-visible usable RAM, \(A\) activations, \(K\) KV cache,
-\(R\) runtime, and \(H\) a safety headroom. On 16 GiB, require at least 1 GiB
-headroom for the desktop and 2 GiB for stress stability. On 32 GiB, require at
-least 2 GiB headroom.
+\(R\) runtime, and \(H\) a safety headroom. On 8 GiB, require at least 512 MiB
+headroom for the desktop and 1 GiB for stress stability. On 16 GiB, require at
+least 1 GiB headroom for the desktop and 2 GiB for stress stability. On 32 GiB,
+require at least 2 GiB headroom.
 
 | Candidate | Published total/active parameters | Approximate rough weight size |
 | --- | --- | --- |
 | Ling-mini-2.0 | 16.26B / 1.43B | 2.0 GiB at 1 bpw to 8.1 GiB at 4 bpw |
+| Moonlight-16B-A3B-Instruct | 15.29B / 3B | 1.9 GiB at 1 bpw to 7.6 GiB at 4 bpw |
+| DeepSeek-V2-Lite-Chat | 16B / 2.4B | 2.0 GiB at 1 bpw to 8.0 GiB at 4 bpw |
 | Qwen3-30B-A3B | 30.5B / 3.3B | 3.8 GiB at 1 bpw to 15.2 GiB at 4 bpw |
 | Qwen3-Next-80B-A3B-Instruct | 80B / 3B | 10.0 GiB at 1 bpw to 40.0 GiB at 4 bpw |
 
@@ -158,7 +163,85 @@ model support or patches.
 
 - Source: <https://huggingface.co/inclusionAI/Ling-mini-2.0>
 
-## 6. 16 GiB profile
+## 6. 8 GiB profile
+
+The 8 GiB target is an emergency-fit profile for the machine as currently
+observed. It is not a 32 GB-MoE profile with compression. The first objective
+is to obtain a useful, stable local model without swap thrashing or process
+OOM kills.
+
+### 6.1 Intelligence winner: Ling-mini-2.0
+
+Ling-mini-2.0 is the strongest proposed 8 GiB intelligence candidate because
+the published 16.26B/1.43B model is open, highly sparse, and smaller than
+GPT-OSS-20B while retaining 1.43B active parameters. It claims strong
+sub-10B-class reasoning and 7-8B dense-equivalent performance.
+
+Start with:
+
+- IQ2 or IQ3 GGUF if a compatible trusted conversion is available;
+- 512 to 2,048-token context;
+- 2 to 4 CPU threads;
+- mmap enabled;
+- low batch size;
+- no GPU offload unless Linux memory and integrated-GPU limits are measured.
+
+Acceptance criteria:
+
+- resident and peak RSS remain below 7 GiB;
+- at least 1 GiB remains available for the OS and editor;
+- no swap thrashing;
+- fixed code, math, instruction, and tool-call tests pass;
+- no quality claim is made until a private reference test set is completed.
+
+### 6.2 Speed winner: Ling-mini-2.0
+
+Ling and the other 16B/2-3B-active candidates share similar total-weight
+memory. Ling is favored for speed because its 1.43B activation is lower than
+Moonlight's 3B and DeepSeek-V2-Lite's 2.4B. This is a prediction from parameter
+activation, not a measured laptop result.
+
+Test the following variants in a fixed benchmark:
+
+- IQ2_XS/IQ2_M if available;
+- IQ3_XXS/IQ3_S if available;
+- 512/2,048/4,096 context;
+- native MTP if supported;
+- draft/speculative decode if an accepted tiny draft is available.
+
+Reject any variant that is faster only because it omits tool-call formatting or
+reduces answer quality.
+
+### 6.3 Rejected or deferred candidates
+
+**Qwen3-30B-A3B:** do not make this the first 8 GiB download. Even aggressive
+compression can fit only with no useful context and no measurement headroom.
+
+**GPT-OSS-20B:** native MXFP4 is the important advantage, and the model card
+states 16 GiB memory rather than 8 GiB. It is too close to the 8 GiB hard limit
+without a 8 GiB swap/release RSS measurement.
+
+**Moonlight-16B-A3B-Instruct:** a strong 16B/3B fallback. It has stronger
+published English/code benchmarks than DeepSeek-V2-Lite, but Ling's lower
+published activation may make it faster. Test Moonlight if Ling runtime support
+fails or its quality is weaker.
+
+**DeepSeek-V2-Lite-Chat:** retain as an MLA/KV-cache architecture comparison.
+It is not preferred because it has lower published activation efficiency and
+older benchmark strength than Ling or Moonlight.
+
+### 6.4 8 GiB stop condition
+
+Stop escalating model size or context when:
+
+- the process is OOM-killed;
+- Linux begins continuous reclaim or swap thrashing;
+- the laptop stalls while opening the editor;
+- temperatures or clocks are unstable;
+- benchmark variance exceeds 20%;
+- a smaller model passes the fixed quality suite.
+
+## 7. 16 GiB profile
 
 ### 6.1 Intelligence winner: Qwen3-30B-A3B
 
@@ -207,7 +290,7 @@ Ling-mini-2.0 is more predictable as a speed candidate because only 1.43B
 parameters are activated. Its published 300+ tokens/s claim is for H20 GPU
 deployment, not this laptop, and must not be extrapolated.
 
-## 7. 32 GiB profile
+## 8. 32 GiB profile
 
 The 32 GiB scenario assumes a full 32 GiB RAM upgrade and a verified Pop!_OS
 Linux environment.
@@ -259,7 +342,7 @@ Recommended search:
 
 The fastest valid result wins. It must maintain tool-call validity and quality.
 
-## 8. Pop!_OS baseline and tuning policy
+## 9. Pop!_OS baseline and tuning policy
 
 ### 8.1 Stock baseline
 
@@ -313,7 +396,7 @@ the runtime benchmark proves a gain. AVX-512 on a 2-core/4-thread laptop may
 hit power or thermal limits; the highest-performing result may be AVX2 or
 native runtime code, not a custom AVX-512 kernel.
 
-## 9. REAP implementation plan
+## 10. REAP implementation plan
 
 REAP means router-weighted expert pruning. It is not safe to apply percentage
 pruning and call the result improved.
@@ -358,7 +441,7 @@ At present, REAP support is model-format and runtime dependent. It should be
 implemented as an offline export trial, not as a hot mutation in the inference
 server.
 
-## 10. PEER implementation plan
+## 11. PEER implementation plan
 
 PEER is a separate high-risk research stage. It should not be conflated with
 REAP or claimed to be supported by an existing runtime.
@@ -394,7 +477,7 @@ PEER does not become a safe optimization merely because it lowers theoretical
 active reads. The theoretical 10x read claim in the old baseline is
 disallowed until it is reproduced on the target CPU.
 
-## 11. MTP and speculative decoding
+## 12. MTP and speculative decoding
 
 Native MTP should be tested only if the model/runtime explicitly supports it.
 Otherwise:
@@ -412,7 +495,7 @@ No generic suffix n-gram implementation is approved until it passes:
 - structured-output comparison;
 - memory and latency measurement.
 
-## 12. Benchmark protocol
+## 13. Benchmark protocol
 
 Use the repository benchmark protocol and add:
 
@@ -442,23 +525,26 @@ For quality, use a fixed private or permitted test set containing:
 Do not include claims of `50-100` tokens/s, KV reload time, or pruning gains
 until the target machine reproduces them.
 
-## 13. Implementation sequence
+## 14. Implementation sequence
 
 1. Add Linux hardware inventory output.
 2. Install Pop!_OS 24.04 LTS or a supported long-term release.
 3. Complete stock baseline.
-4. Benchmark Ling-mini-2.0 and Qwen3-30B-A3B at 16 GiB.
-5. Upgrade RAM only after 16 GiB results are reproducible.
-6. Benchmark Qwen3-Next-80B-A3B-Instruct and Ling-mini-2.0 at 32 GiB.
-7. Implement REAP trials only after reference models are complete.
-8. Implement PEER only after REAP passes.
-9. Implement CPU-kernel variants only behind feature and benchmark gates.
+4. Benchmark Ling-mini-2.0, Moonlight-16B-A3B-Instruct, and
+   DeepSeek-V2-Lite-Chat at 8 GiB.
+5. Benchmark Ling-mini-2.0 and Qwen3-30B-A3B at 16 GiB.
+6. Upgrade RAM only after 8 and 16 GiB results are reproducible.
+7. Benchmark Qwen3-Next-80B-A3B-Instruct and Ling-mini-2.0 at 32 GiB.
+8. Implement REAP trials only after reference models are complete.
+9. Implement PEER only after REAP passes.
+10. Implement CPU-kernel variants only behind feature and benchmark gates.
 
-## 14. Decision
+## 15. Decision
 
 Approve the configuration process, but do not approve future throughput claims.
 The recommended starting targets are:
 
+- 8 GiB: Ling-mini-2.0 for both intelligence and speed.
 - 16 GiB: Qwen3-30B-A3B for intelligence, Ling-mini-2.0 for speed.
 - 32 GiB: Qwen3-Next-80B-A3B-Instruct for intelligence,
   Ling-mini-2.0 for speed.
@@ -466,8 +552,14 @@ The recommended starting targets are:
 The final winner is whichever passes the fixed quality suite and repeated
 same-machine speed/memory benchmark.
 
-## 15. Sources
+## 16. Sources
 
+- Moonlight-16B-A3B-Instruct model card:
+  <https://huggingface.co/moonshotai/Moonlight-16B-A3B-Instruct>
+- DeepSeek-V2-Lite model card:
+  <https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite>
+- GPT-OSS-20B model card:
+  <https://huggingface.co/openai/gpt-oss-20b>
 - Qwen3-30B-A3B model card:
   <https://huggingface.co/Qwen/Qwen3-30B-A3B>
 - Qwen3-Next-80B-A3B-Instruct model card:
