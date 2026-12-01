@@ -1,0 +1,14 @@
+{
+  "name": "example-cpu-smoke",
+  "status": "template",
+  "source": "set-explicitly",
+  "digest": "set-explicitly",
+  "format": "set-explicitly",
+  "quantization": "set-explicitly",
+  "parameter_count": null,
+  "active_parameter_count": null,
+  "minimum_ram_gib": 2,
+  "allow_windows": false,
+  "allow_wsl": true,
+  "allow_native_linux": true
+}

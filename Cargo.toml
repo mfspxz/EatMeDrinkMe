@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["tools/eat-me-cli"]
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = "deny"

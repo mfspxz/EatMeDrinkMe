@@ -1,0 +1,15 @@
+target/
+**/target/
+*.pdb
+.env
+.env.*
+*.log
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+/models/
+/calibration/
+/benchmark-results/
+.vscode/
+.idea/
