@@ -15,8 +15,9 @@
 - **Confirmed fact:** Windows observed Lenovo 20TA004NUS, 8,273,383,424 bytes
   (~7.7 GiB), 4 logical processors, Intel UHD; WSL absent. This is dated
   2026-12-01 and is in [inventory](../hardware/inventory.md).
-- **Estimate:** reserve 1.0-1.5 GiB for desktop/kernel/context/runtime; maximum
-  model-plus-runtime working set should remain below roughly 6.5-6.8 GiB.
+- **Owner planning assumption:** reserve 2 GiB for OS/apps; model-plus-runtime
+  working set should remain below approximately 6 GiB until measured headroom
+  changes that estimate.
 - Stop if Linux reports less usable RAM, swap thrashing starts, or the runtime
   is OOM-killed.
 
@@ -40,7 +41,7 @@ Moonlight uncensored lead:
 
 ## Exact quantization/context/runtime plan
 
-Start only after a compatible current llama.cpp commit is verified:
+Start with a compatible current llama.cpp commit, and verify it from source:
 
 1. Ling uncensored lead: `Huihui-Ling-mini-2.0-abliterated.Q2_K.gguf`
    (advertised 6.2 GB). This is a file-size triage, not resident-RAM proof.
@@ -104,7 +105,8 @@ RSS, prompt, generated output, runtime commit, model SHA-256, and median/P95.
 
 Accept a run only if:
 
-- RSS + peak runtime/OS headroom is below 6.5 GiB under a 512-token context;
+- RSS + peak runtime/OS headroom is below 6 GiB under a 512-token context,
+  assuming 2 GiB for OS/apps;
 - no OOM kill or sustained swap reclaim;
 - fixed code, math, tool-call, and instruction prompts pass;
 - the run repeats with less than 20% median variance;
@@ -112,7 +114,7 @@ Accept a run only if:
 
 Stop and downgrade context/quant or abandon the candidate if:
 
-- resident set exceeds 6.5 GiB;
+- resident set exceeds 6 GiB;
 - Linux pressure/stall or editor instability appears;
 - quality, JSON, or tool-call validity fails;
 - no runtime support exists for the model architecture.

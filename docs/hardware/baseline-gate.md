@@ -5,16 +5,18 @@ No large-MoE implementation is approved until this gate is complete.
 ## Current gate
 
 The current observed environment exposes approximately 8 GB RAM and has no
-installed WSL distribution. These facts do not forbid owner-directed
-experiments; they identify starting evidence and the measurements required to
-interpret results. Do not load a model whose manifest's minimum RAM gate is
-known to be unmet, and do not treat a Windows-only reading as a Linux memory
-measurement.
+installed WSL distribution. The owner planning assumption is that OS/apps
+reserve 2 GiB. Thus a first 8 GiB triage roofline leaves approximately 6 GiB
+for model/runtime before a measured headroom adjustment. These facts do not
+forbid owner-directed experiments; they identify starting evidence and the
+measurements required to interpret results.
 
 ## Adversarial audit
 
-- 32 GB, DDR4-3200, DIMM rank/slots, i3-1115G4, AVX-512, dual NVMe,
-  and 23 GB/s sustained memory are **hypotheses**, not confirmed facts.
+- 32 GB, DDR4-3200 DIMM rank/slots, Linux CPU stepping, AVX-512, dual NVMe,
+  and 23 GB/s sustained memory are **hypotheses** until Linux inventory proves
+  them. i3-1115G4/Tiger Lake/2C4T is the owner-confirmed/Lenovo-corroborated
+  planning target, not proof of feature flags or runtime.
 - 1G hugepages, isolcpus, mitigation changes, MSR/power limits, CPU pinning,
   and swapping changes are not stock defaults. They are flagged for impact,
   reversibility, rollback, failure mode, and explicit owner approval rather than

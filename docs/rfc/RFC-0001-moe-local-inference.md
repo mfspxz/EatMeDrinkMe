@@ -106,8 +106,8 @@ W + A + K + R + H \le 0.85M
 \]
 
 where \(M\) is Linux-visible usable RAM, \(A\) activations, \(K\) KV cache,
-\(R\) runtime, and \(H\) a safety headroom. On 8 GiB, require at least 512 MiB
-headroom for the desktop and 1 GiB for stress stability. On 16 GiB, require at
+\(R\) runtime, and \(H\) a safety headroom. On 8 GiB, reserve 2 GiB for OS/apps
+and keep model-plus-runtime below approximately 6 GiB. On 16 GiB, require at
 least 1 GiB headroom for the desktop and 2 GiB for stress stability. On 32 GiB,
 require at least 2 GiB headroom.
 

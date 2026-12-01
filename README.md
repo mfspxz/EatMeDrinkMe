@@ -26,7 +26,7 @@ inputs, outputs, and rollback steps.
 | --- | --- | --- |
 | Laptop | Lenovo 20TA004NUS | Target hardware profile |
 | CPU | Intel Core i3-1115G4 reported by the baseline | 2 cores / 4 threads; verify actual Linux view |
-| RAM | 8 GB visible in the current Windows environment | Starting evidence only; verify usable Linux RAM before every model load |
+| RAM | 8 GB visible in the current Windows environment | Starting evidence; reserve 2 GiB for OS/apps and verify Linux usable RAM |
 | Graphics | Intel UHD Graphics; ~2 GB adapter memory reported | CPU-first baseline |
 | Linux | WSL is not currently installed | Native Linux or WSL setup is a separate phase |
 | Storage | Multiple-NVMe assumptions remain unverified | Add SMART and PCIe measurements |

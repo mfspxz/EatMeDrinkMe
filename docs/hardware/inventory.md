@@ -48,6 +48,20 @@ The March 8, 2023 Lenovo PSREF for ThinkPad E14 Gen 2 (Intel) states:
 Source:
 <https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_E14_Gen_2_Intel/ThinkPad_E14_Gen_2_Intel_Spec.pdf>
 
+## Owner-confirmed planning assumptions
+
+- CPU family/architecture: Intel 11th-generation i3-1115G4, Tiger Lake UP3,
+  Willow Cove cores, 2 physical cores / 4 logical processors.
+- OS plus normal applications: reserve 2 GiB for the planning roofline.
+- RAM possibilities supplied by the owner: 16 GiB or 32 GiB configurations;
+  exact DIMM/module/rank/population and Linux-visible usable RAM remain to be
+  measured. The Lenovo PSREF lists one DDR4 SO-DIMM slot, so don't state
+  dual-SO-DIMM support without verifying the exact installed SKU.
+- Storage possibility supplied by the owner: NVMe may be 128 GB with 60 GB
+  remaining, or a larger M.2 2280/third-generation-class NVMe. Exact model,
+  capacity, free space, SMART health, link width, and PCIe generation remain
+  unverified until Linux inventory.
+
 ## Evidence labels
 
 - **Confirmed fact:** directly observed or documented by a primary source.
