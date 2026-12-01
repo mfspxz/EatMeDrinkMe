@@ -13,6 +13,30 @@ and runtime limits are measured inside Linux:
 - calibration datasets that exceed available memory;
 - claims of 32 GB/DDR4-3200/AVX-512 performance.
 
+## Adversarial audit
+
+- 32 GB, DDR4-3200, DIMM rank/slots, i3-1115G4, AVX-512, dual NVMe,
+  and 23 GB/s sustained memory are **hypotheses**, not confirmed facts.
+- 1G hugepages, isolcpus, mitigation changes, MSR/power limits, CPU pinning,
+  and swapping changes are not stock defaults. They are flagged for impact,
+  reversibility, rollback, failure mode, and explicit owner approval rather than
+  hidden in setup instructions.
+- A Lenovo machine type is not enough to prove CPU, RAM, or storage options;
+  verify Linux and firmware inventory.
+
+## Sensitive-operation risk flags
+
+| Operation | Primary risk | Reversal/guard |
+| --- | --- | --- |
+| Firmware update | brick, boot failure, data loss, warranty/rollback constraints | exact checksum, recovery media/rollback documentation, no update unless explicitly approved |
+| Disk format/partition | irreversible data loss, encryption/key loss | full backup and restore test, exact partition list, no package script defaults |
+| MSR writes | instability, thermal/power harm, boot integrity risk | BIOS reset/boot restoration; no unsupported writes in defaults |
+| Kernel boot parameters | boot failure or security mitigation changes | preserve original `/etc/default/grub` and exact revert command |
+| CPU frequency/power | heat, battery, crash, warranty, data corruption | stock reset and thermal/RSS baseline before/after |
+| Mitigation changes | increased vulnerability exposure | preserve stock setting and exact rollback |
+| Swap changes | OOM/stall/data exposure or desktop loss | keep at least a measured reserve; exact restore command |
+| Package removal | broken dependencies, boot/desktop repair | snapshot/package list and explicit package scope |
+
 ## Required evidence
 
 - [ ] Linux or WSL version

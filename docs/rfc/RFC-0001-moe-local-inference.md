@@ -10,6 +10,20 @@
 
 ## 1. Summary
 
+### 2026-12-01 adversarial audit
+
+- **Confirmed fact:** the repository has one Windows inventory observation:
+  Lenovo 20TA004NUS, ~7.7 GiB RAM, 4 logical processors, Intel UHD.
+- **Unconfirmed:** CPU SKU, DDR4 capacity/rank/slots/frequency, Linux memory,
+  storage, AVX flags, firmware, and Pop!_OS/kernel.
+- **Unproven:** Ling 300+ t/s is on H20 upstream hardware, not this laptop.
+- **Unproven:** MTP/REAP/PEER speedups, custom kernels, 32 GB throughput, and
+  50-100 t/s values.
+- **Rejected:** MSR/power-limit, mitigation-off, swap-off, 1G-hugepage,
+  isolcpus, and overclock/kernel boot advice.
+- Moonlight-16B-A3B-Instruct is required as a candidate in all 8/16/32 GiB
+  cookbooks. It has not been proven to be the fastest or best.
+
 This RFC proposes the two strongest defensible configurations for each RAM
 scenario:
 

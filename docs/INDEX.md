@@ -1,5 +1,14 @@
 # Documentation index
 
+## Start once
+
+1. Read `AGENTS.md`.
+2. Read this index.
+3. Open only the one hardware, RFC, cookbook, vendor, or benchmark document
+   for the active task.
+4. Never duplicate hardware facts outside
+   [hardware inventory](hardware/inventory.md).
+
 ## Operating guides
 
 | Document | Purpose |
@@ -10,6 +19,12 @@
 | [REAP and PEER architecture](architecture/reap-peer.md) | Proposed pruning and retrieval design |
 | [Benchmark protocol](experiments/benchmark-protocol.md) | Repeatable measurement procedure |
 | [RFC-0001](rfc/RFC-0001-moe-local-inference.md) | 16 GiB and 32 GiB model-selection proposal |
+| [Evidence sources](evidence-sources.md) | Retrieval date and primary-source index |
+| [Heretic provenance](vendors/heretic.md) | Archived upstream, license, revision, and safety handling |
+| [Uncensored matrix](vendors/uncensored-model-matrix.md) | Verified discovery leads and quality/license caveats |
+| [8 GiB cookbook](cookbooks/8-gib-pop-os.md) | 8 GiB Pop!_OS exact fit and benchmark plan |
+| [16 GiB cookbook](cookbooks/16-gib-pop-os.md) | 16 GiB Pop!_OS exact fit and benchmark plan |
+| [32 GiB cookbook](cookbooks/32-gib-pop-os.md) | 32 GiB Pop!_OS exact fit and benchmark plan |
 
 ## Experiment folders
 

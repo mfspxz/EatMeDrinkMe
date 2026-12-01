@@ -1,5 +1,16 @@
 # Agent instructions
 
+## Routing
+
+Read this file and `docs/INDEX.md` once. Then open only the specific
+hardware/RFC/cookbook/vendor/benchmark document named by the task. Do not
+rediscover evidence already indexed.
+
+The user prefers LUNA for orchestration only and Microsoft xAI2 Light for
+substantive research/documentation. The platform could not select either model;
+do not claim which model performed this work. Keep orchestration distinct from
+research, implementation, and verification.
+
 ## Mission
 
 Work in EatMeDrinkMe in two explicit modes:
@@ -12,9 +23,14 @@ Never mix measured facts with estimates. Clearly label each source.
 
 ## Non-negotiable safety
 
-- Do not run firmware updates, disk formatting, partition changes, MSR writes,
-  kernel boot parameter changes, CPU frequency changes, or package removal
-  unless the user explicitly approved that specific operation.
+- Firmware updates, disk operations, MSR writes, kernel boot parameters,
+  CPU frequency changes, mitigation changes, swap changes, and package removal
+  require explicit approval of the exact operation; the user is the final judge.
+- Do not describe these operations as universally prohibited. Flag each as a
+  risk with impact, reversibility, rollback, failure mode, and required backups.
+- A stock baseline and reversible instructions remain defaults; sensitive
+  operations are separate, documented decisions, never hidden defaults.
+
 - Preserve rollback commands and expected checks in the documentation.
 - Use no destructive script defaults. Installation scripts require confirmation
   before changes.
