@@ -1,3 +1,6 @@
 [submodule "third_party/heretic"]
 	path = third_party/heretic
 	url = https://github.com/p-e-w/heretic.git
+[submodule "third_party/google-gemini-demolab"]
+	path = third_party/google-gemini-demolab
+	url = https://github.com/google-gemini/demolab.git

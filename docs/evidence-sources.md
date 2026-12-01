@@ -31,7 +31,17 @@ Retrieved 2026-12-01 unless a source states otherwise.
 
 ## REAP/PEER
 
-No primary REAP or PEER paper/code evidence was locally verified during this
-pass. The existing REAP/PEER design remains a hypothesis and must not be
-promoted to implementation or throughput claims until primary sources and
-same-machine benchmarks are attached.
+Primary evidence has now been identified and separated:
+
+- REAP: <https://arxiv.org/abs/2510.13999v3>
+- PEER: <https://arxiv.org/abs/2407.04153v1>
+- Official Google Gemini DemoLab:
+  <https://github.com/google-gemini/demolab>
+- Pinned DemoLab revision:
+  `6a5e364114af46a31afd64f833a41e3d83271da6`
+- Detailed audit:
+  [REAP/PEER evidence](research/reap-peer-evidence.md)
+
+The evidence closes the primary-source gap but not the laptop benchmark gap.
+REAP/PEER throughput and memory claims remain hypotheses until same-machine
+calibration, reference, and output-quality measurements exist.

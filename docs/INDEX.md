@@ -25,6 +25,7 @@
 | [8 GiB cookbook](cookbooks/8-gib-pop-os.md) | 8 GiB Pop!_OS exact fit and benchmark plan |
 | [16 GiB cookbook](cookbooks/16-gib-pop-os.md) | 16 GiB Pop!_OS exact fit and benchmark plan |
 | [32 GiB cookbook](cookbooks/32-gib-pop-os.md) | 32 GiB Pop!_OS exact fit and benchmark plan |
+| [REAP/PEER evidence](research/reap-peer-evidence.md) | Primary REAP/PEER papers, gaps, and DemoLab provenance |
 
 ## Experiment folders
 

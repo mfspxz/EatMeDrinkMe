@@ -3,6 +3,14 @@
 This is a proposed implementation design. It is not evidence that the target
 models, pruning ratios, throughput figures, or kernel changes are valid.
 
+Primary evidence audit:
+[REAP and PEER evidence](../research/reap-peer-evidence.md).
+
+The exact REAP preprint is arXiv 2510.13999v3. The exact PEER paper is
+arXiv 2407.04153v1. PEER is a new sparse-retrieval architecture; it is not a
+drop-in conversion of existing model expert tensors. Neither source authorizes
+the old 50%/10x/throughput claims on this laptop.
+
 ## Components
 
 ### 1. Model manifest
