@@ -19,6 +19,7 @@
 | [REAP and PEER architecture](architecture/reap-peer.md) | Proposed pruning and retrieval design |
 | [Benchmark protocol](experiments/benchmark-protocol.md) | Repeatable measurement procedure |
 | [RFC-0001](rfc/RFC-0001-moe-local-inference.md) | 16 GiB and 32 GiB model-selection proposal |
+| [RFC-0002](rfc/RFC-0002-windows-extreme-moe-engineering.md) | Windows-first extreme MoE research program |
 | [Evidence sources](evidence-sources.md) | Retrieval date and primary-source index |
 | [Heretic provenance](vendors/heretic.md) | Archived upstream, license, revision, and safety handling |
 | [Uncensored matrix](vendors/uncensored-model-matrix.md) | Verified discovery leads and quality/license caveats |
